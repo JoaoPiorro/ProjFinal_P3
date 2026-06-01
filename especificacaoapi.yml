@@ -1,0 +1,376 @@
+openapi: 3.0.3
+info:
+  title: API Oficina Automóvel
+  description: API para gestão de uma oficina automóvel com pedidos, serviços e veículos.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000/api/v1
+
+paths:
+
+  /utilizadores:
+    get:
+      tags: [Utilizadores]
+      summary: Obter todos os utilizadores
+      responses:
+        '200':
+          description: Lista de utilizadores
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Utilizador'
+
+    post:
+      tags: [Utilizadores]
+      summary: Criar utilizador
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Utilizador'
+      responses:
+        '201':
+          description: Utilizador criado
+
+  /utilizadores/{id}:
+    get:
+      tags: [Utilizadores]
+      summary: Obter utilizador por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Utilizador encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Utilizador'
+
+    put:
+      tags: [Utilizadores]
+      summary: Atualizar utilizador
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Utilizador'
+      responses:
+        '200':
+          description: Utilizador atualizado
+
+    delete:
+      tags: [Utilizadores]
+      summary: Eliminar utilizador
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Utilizador eliminado
+
+  /veiculos:
+    get:
+      tags: [Veiculos]
+      summary: Obter veículos
+      responses:
+        '200':
+          description: Lista de veículos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Veiculo'
+
+    post:
+      tags: [Veiculos]
+      summary: Criar veículo
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Veiculo'
+      responses:
+        '201':
+          description: Veículo criado
+
+  /veiculos/{id}:
+    get:
+      tags: [Veiculos]
+      summary: Obter veículo por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Veículo encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Veiculo'
+
+    put:
+      tags: [Veiculos]
+      summary: Atualizar veículo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Veiculo'
+      responses:
+        '200':
+          description: Veículo atualizado
+
+    delete:
+      tags: [Veiculos]
+      summary: Eliminar veículo
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Veículo eliminado
+
+  /pedidos:
+    get:
+      tags: [Pedidos]
+      summary: Obter pedidos
+      responses:
+        '200':
+          description: Lista de pedidos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pedido'
+
+    post:
+      tags: [Pedidos]
+      summary: Criar pedido
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pedido'
+      responses:
+        '201':
+          description: Pedido criado
+
+  /pedidos/{id}:
+    get:
+      tags: [Pedidos]
+      summary: Obter pedido por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Pedido encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pedido'
+
+    put:
+      tags: [Pedidos]
+      summary: Atualizar pedido
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Pedido atualizado
+
+    delete:
+      tags: [Pedidos]
+      summary: Eliminar pedido
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Pedido eliminado
+
+  /servicos:
+    get:
+      tags: [Servicos]
+      summary: Obter serviços
+      responses:
+        '200':
+          description: Lista de serviços
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Servico'
+
+    post:
+      tags: [Servicos]
+      summary: Criar serviço
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Servico'
+      responses:
+        '201':
+          description: Serviço criado
+
+  /pagamentos:
+    get:
+      tags: [Pagamentos]
+      summary: Obter pagamentos
+      responses:
+        '200':
+          description: Lista de pagamentos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pagamento'
+
+    post:
+      tags: [Pagamentos]
+      summary: Criar pagamento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pagamento'
+      responses:
+        '201':
+          description: Pagamento criado
+
+tags:
+  - name: Utilizadores
+  - name: Veiculos
+  - name: Pedidos
+  - name: Servicos
+  - name: Pagamentos
+
+components:
+  schemas:
+
+    Utilizador:
+      type: object
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        telefone:
+          type: string
+        data_criacao:
+          type: string
+          format: date-time
+
+    Veiculo:
+      type: object
+      properties:
+        id:
+          type: integer
+        userid:
+          type: integer
+        marca:
+          type: string
+        modelo:
+          type: string
+        ano:
+          type: integer
+        matricula:
+          type: string
+        cor:
+          type: string
+
+    Pedido:
+      type: object
+      properties:
+        id:
+          type: integer
+        id_utilizador:
+          type: integer
+        id_veiculo:
+          type: integer
+        estado:
+          type: string
+          example: pending
+
+    Servico:
+      type: object
+      properties:
+        id:
+          type: integer
+        nome_servico:
+          type: string
+        descricao:
+          type: string
+        preco_base:
+          type: number
+          format: float
+
+    Pagamento:
+      type: object
+      properties:
+        id:
+          type: integer
+        id_pedido:
+          type: integer
+        montante:
+          type: number
+          format: float
+        metodo_pagamento:
+          type: string
+        data_pagamento:
+          type: string
+          format: date-time
